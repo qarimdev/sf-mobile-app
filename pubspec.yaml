@@ -1,0 +1,94 @@
+name: fitness_app
+description: "Testing FYP"
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  google_maps_flutter: ^2.5.0
+  location: ^8.0.0
+  geolocator: ^14.0.1
+  shared_preferences: ^2.2.2
+  fl_chart: ^1.0.0
+  intl: ^0.20.0
+  firebase_core: ^3.14.0
+  firebase_auth: ^5.6.0
+  cloud_firestore: ^5.6.9
+  image_picker: ^1.0.7
+  provider: ^6.1.1
+  flutter_local_notifications: 14.1.5
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.3.10
+  google_fonts: ^6.1.0
+  flutter_svg: ^2.0.9
+  cached_network_image: ^3.3.1
+  flutter_spinkit: ^5.2.0
+  flutter_staggered_animations: ^1.1.1
+  flutter_staggered_grid_view: ^0.7.0
+  flutter_animate: ^4.5.0
+  flutter_slidable: ^4.0.0
+  flutter_rating_bar: ^4.0.1
+  flutter_chat_ui: ^2.5.2
+  flutter_chat_types: ^3.6.2
+  uuid: ^4.3.3
+  path_provider: ^2.1.2
+  url_launcher: ^6.2.4
+  share_plus: ^11.0.0
+  flutter_dotenv: ^5.1.0
+  flutter_secure_storage: ^9.0.0
+  flutter_localizations:
+    sdk: flutter
+  firebase_storage: ^12.4.7
+  connectivity_plus: ^5.0.2
+  pedometer: ^4.0.1
+  lottie: ^3.3.1
+  permission_handler: ^11.0.1
+  http: ^1.2.1
+  smooth_page_indicator: ^1.1.0
+  mailer: ^6.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/logoapp.png
+    - assets/googlelogo.png
+    - assets/onboarding1.png
+    - assets/onboarding2.png
+    - assets/onboarding3.png
+    - assets/images/
+    - assets/icons/
+    - assets/fonts/
+    - .env
+    - assets/animations/lf30_xz9lhzhx.json
+
+# Flutter Launcher Icons Configuration
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logoapp.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/logoapp.png"
+    background_color: "#hexcode"
+    theme_color: "#hexcode"
+  windows:
+    generate: true
+    image_path: "assets/logoapp.png"
+    icon_size: 48
+  macos:
+    generate: true
+    image_path: "assets/logoapp.png"

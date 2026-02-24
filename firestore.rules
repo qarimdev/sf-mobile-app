@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read for everyone, write for authenticated users to 'users' collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'tracking' collection
+    match /tracking/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'leaderboards' collection
+    match /leaderboards/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'leaderboard' collection (singular)
+    match /leaderboard/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'user_points' collection
+    match /user_points/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'goals' collection
+    match /goals/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'rewards' collection
+    match /rewards/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'challenges' collection
+    match /challenges/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'activities' collection
+    match /activities/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Allow users to read their own points history, write if authenticated
+    match /points_history/{docId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow write: if request.auth != null;
+    }
+
+    // Allow read and update for all authenticated users to 'redemptions' collection
+    match /redemptions/{docId} {
+      allow read: if request.auth != null;
+      allow update: if request.auth != null;
+      allow create: if request.auth != null;
+      allow delete: if false;
+    }
+
+    // Allow read for everyone, write for authenticated users to 'fitness_stats' collection
+    match /fitness_stats/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+} 
